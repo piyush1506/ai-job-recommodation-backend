@@ -13,10 +13,12 @@ import fitz  # PyMuPDF for extracting images from PDF
 from PIL import Image
 import pytesseract
 
-# Configure Tesseract path for Windows
-tesseract_path = r"C:\Program Files\Tesseract-OCR\tesseract.exe"
-if os.path.exists(tesseract_path):
-    pytesseract.pytesseract.tesseract_cmd = tesseract_path
+# Configure Tesseract path dynamically
+tesseract_path_windows = r"C:\Program Files\Tesseract-OCR\tesseract.exe"
+if os.name == 'nt' and os.path.exists(tesseract_path_windows):
+    pytesseract.pytesseract.tesseract_cmd = tesseract_path_windows
+# On Linux (Render), pytesseract should find it automatically if it's in the PATH
+# which is handled by our Dockerfile install.
 
 app = FastAPI(title="JobMatch AI", version="1.0.0")
 
@@ -82,7 +84,8 @@ def extract_text_from_file(file_bytes, filename):
             print("[INFO] Falling back to OCR (PyMuPDF + Tesseract)...")
             doc = fitz.open(stream=file_bytes, filetype="pdf")
             for page in doc:
-                pix = page.get_pixmap(dpi=150)
+                # Increase DPI to 300 for better OCR results
+                pix = page.get_pixmap(dpi=300)
                 img = Image.frombytes("RGB", [pix.width, pix.height], pix.samples)
                 text += pytesseract.image_to_string(img) + "\n"
             text = re.sub(r'\s+', ' ', text).strip()

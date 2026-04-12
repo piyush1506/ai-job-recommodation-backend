@@ -8,11 +8,12 @@ ENV PYTHONUNBUFFERED 1
 # Set working directory inside the container
 WORKDIR /app
 
-# Install system dependencies (This installs Linux Tesseract OCR!)
+# Install system dependencies
 RUN apt-get update && apt-get install -y \
     tesseract-ocr \
     tesseract-ocr-eng \
     libgl1 \
+    libglib2.0-0 \
     && rm -rf /var/lib/apt/lists/*
 
 # Copy requirements and install
