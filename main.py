@@ -22,10 +22,10 @@ if os.name == 'nt' and os.path.exists(tesseract_path_windows):
 
 app = FastAPI(title="JobMatch AI", version="1.0.0")
 
-# CORS configuration
+# CORS configuration - Allow all origins for Vercel deployment
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # Allows all origins
+    allow_origins=["*"],
     allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
