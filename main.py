@@ -22,14 +22,11 @@ if os.name == 'nt' and os.path.exists(tesseract_path_windows):
 
 app = FastAPI(title="JobMatch AI", version="1.0.0")
 
+# CORS configuration
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "http://localhost:5173",
-        "http://127.0.0.1:5173",
-        "https://ai-job-recommodation-backend-ow1v.onrender.com",
-    ],
-    allow_credentials=True,
+    allow_origins=["*"],  # Allows all origins
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
